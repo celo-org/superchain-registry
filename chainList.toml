@@ -161,7 +161,7 @@
   chain_id = 1750
   rpc = ["https://rpc.metall2.com"]
   explorers = ["https://explorer.metall2.com"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -189,7 +189,7 @@
   chain_id = 34443
   rpc = ["https://mainnet.mode.network"]
   explorers = ["https://explorer.mode.network"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -385,7 +385,7 @@
   chain_id = 7777777
   rpc = ["https://rpc.zora.energy"]
   explorers = ["https://explorer.zora.energy"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -484,7 +484,7 @@
   chain_id = 1740
   rpc = ["https://testnet.rpc.metall2.com"]
   explorers = ["https://testnet.explorer.metall2.com"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -498,7 +498,7 @@
   chain_id = 919
   rpc = ["https://sepolia.mode.network"]
   explorers = ["https://sepolia.explorer.mode.network"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -639,7 +639,7 @@
   chain_id = 999999999
   rpc = ["https://sepolia.rpc.zora.energy"]
   explorers = ["https://sepolia.explorer.zora.energy"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -746,3 +746,73 @@
     chain = "sepolia-devnet-2"
   [chains.fault_proofs]
     status = "permissionless"
+
+[[chains]]
+  name = "sepolia-devnet-3"
+  identifier = "sepolia-devnet-3/sepolia-devnet-3"
+  chain_id = 420130018
+  rpc = ["https://sepolia-devnet-3.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnet-3"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "GIWA Sepolia Testnet"
+  identifier = "sepolia/giwa"
+  chain_id = 91342
+  rpc = ["https://sepolia-rpc.giwa.io"]
+  explorers = ["https://sepolia-explorer.giwa.io"]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "sepolia-devnet-4"
+  identifier = "sepolia-devnet-4/sepolia-devnet-4"
+  chain_id = 420130019
+  rpc = ["https://sepolia-devnet-4.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnet-4"
+  [chains.fault_proofs]
+    status = "permissionless"
+
+[[chains]]
+  name = "sepolia-devnet-5"
+  identifier = "sepolia-devnet-5/sepolia-devnet-5"
+  chain_id = 420130020
+  rpc = ["https://sepolia-devnet-5.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnet-5"
+  [chains.fault_proofs]
+    status = "permissionless"
+
+[[chains]]
+  name = "sepolia-devnet-6"
+  identifier = "sepolia-devnet-6/sepolia-devnet-6"
+  chain_id = 420130021
+  rpc = ["https://sepolia-devnet-6.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnet-6"
+  [chains.fault_proofs]
+    status = "permissioned"
