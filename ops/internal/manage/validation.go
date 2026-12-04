@@ -97,7 +97,8 @@ func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) er
 }
 
 // opChainConfig returns the chain config of cfg's chain, as op-core builds it from the registry's
-// chain config. It fails for a hardfork field that op-core's registry types do not know.
+// chain config. It fails for a hardfork field that op-core's registry types do not know, other
+// than Celo's.
 func opChainConfig(cfg *config.Chain) (*opparams.ChainConfig, error) {
 	hardforks, err := toml.Marshal(cfg.Hardforks)
 	if err != nil {
@@ -110,11 +111,18 @@ func opChainConfig(cfg *config.Chain) (*opparams.ChainConfig, error) {
 			EIP1559Denominator: cfg.Optimism.EIP1559Denominator,
 		},
 	}
-	if err := jsonutil.DecodeTOMLStrict(bytes.NewReader(hardforks), &chain.Hardforks, nil); err != nil {
+	if err := jsonutil.DecodeTOMLStrict(bytes.NewReader(hardforks), &chain.Hardforks, isCeloHardfork); err != nil {
 		return nil, fmt.Errorf("failed to decode hardforks with op-core: %w", err)
 	}
 	if cfg.Optimism.EIP1559DenominatorCanyon != 0 {
 		chain.Optimism.EIP1559DenominatorCanyon = &cfg.Optimism.EIP1559DenominatorCanyon
 	}
 	return chain.OpChainConfig(), nil
+}
+
+// isCeloHardfork reports whether key is a hardfork field of Celo's registry fork, which upstream
+// op-core does not model. The genesis check can leave Cel2 out: Celo chains it checks activate
+// Cel2 at genesis, and that leaves the genesis block unchanged.
+func isCeloHardfork(key string) bool {
+	return key == "cel2_time"
 }

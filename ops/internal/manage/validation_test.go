@@ -26,6 +26,20 @@ func TestValidateGenesisIntegrity(t *testing.T) {
 		require.NoError(t, err)
 	})
 
+	t.Run("validates a Celo chain with cel2_time", func(t *testing.T) {
+		t.Parallel()
+
+		cfg, err := ReadChainConfig("testdata", "sepolia", "testchain")
+		require.NoError(t, err)
+		cfg.Hardforks.Cel2Time = config.NewHardforkTime(0)
+
+		genesis, err := ReadSuperchainGenesis("testdata", "sepolia", "testchain")
+		require.NoError(t, err)
+
+		err = ValidateGenesisIntegrity(cfg, genesis)
+		require.NoError(t, err)
+	})
+
 	type testCase struct {
 		name    string
 		mutator func(*opgenesis.Genesis, *config.Chain)
