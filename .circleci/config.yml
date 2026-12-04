@@ -531,12 +531,14 @@ workflows:
                 - main
 
   daily-codegen:
-    when:
-      or:
-        - equal: ["build_daily", << pipeline.schedule.name >>]
-        - and:
-            - equal: [true, << pipeline.parameters.daily_codegen_dispatch >>]
-            - equal: ["api", << pipeline.trigger_source >>]
+    # celo: disabled; it opens PRs and alerts with OP's credentials
+    when: false
+    # when:
+    #   or:
+    #     - equal: ["build_daily", << pipeline.schedule.name >>]
+    #     - and:
+    #         - equal: [true, << pipeline.parameters.daily_codegen_dispatch >>]
+    #         - equal: ["api", << pipeline.trigger_source >>]
     jobs:
       - daily-codegen:
           context:
